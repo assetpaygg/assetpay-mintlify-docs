@@ -948,11 +948,11 @@
                               },
                               "accepted": {
                                 "type": "boolean",
-                                "description": "Whether the item is accepted for deposit (deposit price > 0)"
+                                "description": "Whether the item is accepted for deposit (deposit price > 0). Always false when deposit prices are not enabled for your account."
                               },
                               "deposit": {
                                 "type": "number",
-                                "description": "Deposit offer price in USD (what we pay for the item)"
+                                "description": "Deposit offer price in USD (what we pay for the item). 0 when deposit prices are not enabled for your account."
                               },
                               "withdraw": {
                                 "type": "object",
@@ -1052,11 +1052,11 @@
                               },
                               "accepted": {
                                 "type": "boolean",
-                                "description": "Whether the item is accepted for deposit (deposit price > 0)"
+                                "description": "Whether the item is accepted for deposit (deposit price > 0). Always false when deposit prices are not enabled for your account."
                               },
                               "deposit": {
                                 "type": "number",
-                                "description": "Deposit offer price in USD (what we pay for the item)"
+                                "description": "Deposit offer price in USD (what we pay for the item). 0 when deposit prices are not enabled for your account."
                               },
                               "withdraw": {
                                 "type": [
@@ -6591,8 +6591,7 @@
               "type": "string",
               "enum": [
                 "internal",
-                "external",
-                "Xk9W"
+                "external"
               ]
             },
             "required": false,
