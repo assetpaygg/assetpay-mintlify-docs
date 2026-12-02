@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "AssetPay Public API",
-    "version": "0.8.6",
+    "version": "0.8.7",
     "description": "Public trading API - skin deposits, withdrawals, pricing, client endpoints, and identity verification."
   },
   "servers": [
@@ -948,11 +948,11 @@
                               },
                               "accepted": {
                                 "type": "boolean",
-                                "description": "Whether the item is accepted for deposit (deposit price > 0). Always false when deposit prices are not enabled for your account."
+                                "description": "Whether the item is accepted for deposit (deposit price > 0). Omitted when deposit prices are not enabled for your account."
                               },
                               "deposit": {
                                 "type": "number",
-                                "description": "Deposit offer price in USD (what we pay for the item). 0 when deposit prices are not enabled for your account."
+                                "description": "Deposit offer price in USD (what we pay for the item). Omitted when deposit prices are not enabled for your account."
                               },
                               "withdraw": {
                                 "type": "object",
@@ -997,11 +997,11 @@
                                     },
                                     "accepted": {
                                       "type": "boolean",
-                                      "description": "Whether this phase is accepted for deposit (deposit price > 0)"
+                                      "description": "Whether this phase is accepted for deposit (deposit price > 0). Omitted when deposit prices are not enabled for your account."
                                     },
                                     "deposit": {
                                       "type": "number",
-                                      "description": "Deposit offer price in USD for this phase (what we pay)"
+                                      "description": "Deposit offer price in USD for this phase (what we pay). Omitted when deposit prices are not enabled for your account."
                                     },
                                     "withdraw": {
                                       "type": "object",
@@ -1028,8 +1028,6 @@
                                   },
                                   "required": [
                                     "phase",
-                                    "accepted",
-                                    "deposit",
                                     "withdraw"
                                   ]
                                 },
@@ -1039,8 +1037,6 @@
                             "required": [
                               "itemId",
                               "marketHashName",
-                              "accepted",
-                              "deposit",
                               "withdraw"
                             ]
                           },
@@ -1052,11 +1048,11 @@
                               },
                               "accepted": {
                                 "type": "boolean",
-                                "description": "Whether the item is accepted for deposit (deposit price > 0). Always false when deposit prices are not enabled for your account."
+                                "description": "Whether the item is accepted for deposit (deposit price > 0). Omitted when deposit prices are not enabled for your account."
                               },
                               "deposit": {
                                 "type": "number",
-                                "description": "Deposit offer price in USD (what we pay for the item). 0 when deposit prices are not enabled for your account."
+                                "description": "Deposit offer price in USD (what we pay for the item). Omitted when deposit prices are not enabled for your account."
                               },
                               "withdraw": {
                                 "type": [
@@ -1068,8 +1064,6 @@
                             },
                             "required": [
                               "marketHashName",
-                              "accepted",
-                              "deposit",
                               "withdraw"
                             ]
                           }
