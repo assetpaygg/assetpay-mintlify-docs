@@ -171,6 +171,73 @@ When `frozen` is `1`, external prices may be stale and buys of external listings
 - Rotate the password from the dashboard (`POST /merchants/me/feed/rotate`). The old password stops working at once, open connections included.
 - Prices follow your pricing. When your pricing changes, your login moves to the new prices and the old keys return `NOPERM`.
 
+## Deposit prices
+
+If [`/secure/prices`](/api-reference/secure/get-prices) shows you CS2 deposit prices, the feed carries them too: what AssetPay pays for each item deposited through your account, updated within seconds of a pricing change. The login response then has `keys.deposit`; without it, your account has no deposit prices and `feed:d:*` returns `NOPERM`.
+
+```json
+"deposit": {
+  "rows": "feed:d:<lane>:p",
+  "stream": "feed:d:<lane>:stream",
+  "meta": "feed:d:<lane>:meta"
+}
+```
+
+| Key | Type | Contents |
+|-----|------|----------|
+| `rows` | Hash | item key → deposit row JSON |
+| `stream` | Stream | changes, oldest first |
+| `meta` | Hash | `ready`, `version`, `epoch`, `passAt`, `builtAt`, `builtAtMs` (Unix ms), `rows` (count) |
+
+Item keys are the same as in the books above: the catalog `itemId`, or `itemId:Phase_2` for a Doppler phase. The `itemId` is derived from the market hash name: the first 16 hex characters of the SHA-256 of the name, NFKC-normalised, trimmed and lowercased.
+
+```json
+{
+  "name": "★ Karambit | Doppler (Factory New)",
+  "phase": "Phase 2",
+  "deposit": "1281.00",
+  "accepted": true,
+  "reason": null,
+  "overstockLimit": 25
+}
+```
+
+| Field | Meaning |
+|-------|---------|
+| `deposit` | What AssetPay pays, a USD decimal string. `"0.00"` when not accepted |
+| `accepted` | Whether the item is accepted for deposit at all |
+| `reason` | Why not, when `accepted` is false: `no_price`, `too_cheap`, `too_expensive`, `unknown_item`, `souvenir_craft` |
+| `overstockLimit` | The most units of this item (and phase) held at once, or `null` when there is no limit |
+
+An item missing from `rows` is not on the price sheet: treat it as not accepted.
+
+**Doppler phases.** Each phase has its own key (`itemId:Phase_2`, `itemId:Ruby`, `itemId:Black_Pearl`, …). The bare `itemId` is the price when the phase is unknown, which is the cheapest phase. Look up the phase key first and fall back to the bare `itemId`. These are the same values as `/secure/prices`: the item's `deposit` and each entry of its `phases`.
+
+### Reading deposit prices
+
+<Steps>
+<Step title="Wait until it is ready">
+`HGET <deposit.meta> ready` returns `1` once the lane is complete. Note `epoch` at the same time.
+</Step>
+<Step title="Note the stream position">
+`XREVRANGE <deposit.stream> + - COUNT 1`, before loading.
+</Step>
+<Step title="Load">
+`HSCAN <deposit.rows> 0 COUNT 5000` until the cursor is `0`.
+</Step>
+<Step title="Follow">
+`XREAD BLOCK 5000 STREAMS <deposit.stream> <position>`. Each entry has `type`, `key`, `row` (absent on `item.remove`) and `version`. `item.add` and `price.update` carry the whole row: store it under `key`. `item.remove`: delete `key`. Entries you already loaded can be applied again safely.
+</Step>
+</Steps>
+
+Read the lane again from step 1 when:
+
+- **`epoch` changed** in `meta`: the lane was written from scratch.
+- **The stream was trimmed past your position**: the oldest entry still in it is newer than the last id you read. The stream keeps about 100,000 entries, two to three full repricings.
+- **`NOPERM`**: your pricing changed or deposit prices were turned off for your account. Fetch the login again; if `keys.deposit` is gone, stop.
+
+`builtAtMs` is when the prices you hold were built. If it stops moving for hours, the price sheet behind them is not being updated, and AssetPay pauses its own CS2 deposits once the sheet expires.
+
 ## Buying
 
 Pass the listing `id` as `itemId` and the feed `price` as `price` to [`/secure/buy`](/api-reference/secure/buy). If the price moved since you read it, a drop is charged at the current price, a rise within your `slippageBps` or `maxPrice` is charged at the current price, and a larger rise is refused with `PRICE_CHANGED` before anything is charged. A trade holds listings of one book only.

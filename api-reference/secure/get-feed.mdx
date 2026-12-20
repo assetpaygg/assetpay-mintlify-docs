@@ -43,6 +43,11 @@ api-key: YOUR_API_KEY
         "rows": "feed:external:rows:",
         "prices": "feed:l:<lane>:external:p:",
         "stream": "feed:external:stream"
+      },
+      "deposit": {
+        "rows": "feed:d:<lane>:p",
+        "stream": "feed:d:<lane>:stream",
+        "meta": "feed:d:<lane>:meta"
       }
     }
   }
@@ -58,6 +63,7 @@ api-key: YOUR_API_KEY
 | `keys.state` | string | Hash: `t`, `gen`, `frozen`, `depth`, `instantMin` |
 | `keys.meta` | string | Hash: `ready` is `1` once your prices are complete |
 | `keys.internal`, `keys.external` | object | Per book: `items` hash, `rows` and `prices` key prefixes (+ item key), `stream` |
+| `keys.deposit` | object | CS2 deposit prices: `rows` hash, `stream`, `meta`. Present only when `/secure/prices` shows you deposit prices. See [Deposit prices](/guides/merchant-feed#deposit-prices) |
 
 The password changes only when you rotate it on the dashboard. A `NOPERM` from Redis means your login moved (rotation or a pricing change): call this endpoint again.
 

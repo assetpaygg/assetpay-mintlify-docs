@@ -1595,7 +1595,7 @@
                                   "PURCHASE_FAILED",
                                   "SELLER_FAILED"
                                 ],
-                                "description": "Failure code for a failed withdraw item (withdrawals only)"
+                                "description": "Withdrawals only. Why a failed, declined or canceled item did not deliver. OFFER_NOT_ACCEPTED means the offer reached the user and they declined it (declined) or let it expire (canceled). SELLER_FAILED on a canceled item means the seller did not send the offer in time or withdrew it."
                               },
                               "quickBuyable": {
                                 "type": "boolean",
@@ -1773,12 +1773,13 @@
                                   },
                                   "steamId": {
                                     "type": "string"
+                                  },
+                                  "tradeUrl": {
+                                    "type": "string",
+                                    "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                                   }
                                 },
-                                "required": [
-                                  "name"
-                                ],
-                                "description": "Holding bot identity. Present on internal-pool marketplace items."
+                                "description": "Holding account. On internal-pool items, and on external items whose source names it (`steamId` only)."
                               }
                             },
                             "required": [
@@ -2471,7 +2472,7 @@
                                   "PURCHASE_FAILED",
                                   "SELLER_FAILED"
                                 ],
-                                "description": "Failure code for a failed withdraw item (withdrawals only)"
+                                "description": "Withdrawals only. Why a failed, declined or canceled item did not deliver. OFFER_NOT_ACCEPTED means the offer reached the user and they declined it (declined) or let it expire (canceled). SELLER_FAILED on a canceled item means the seller did not send the offer in time or withdrew it."
                               },
                               "quickBuyable": {
                                 "type": "boolean",
@@ -2649,12 +2650,13 @@
                                   },
                                   "steamId": {
                                     "type": "string"
+                                  },
+                                  "tradeUrl": {
+                                    "type": "string",
+                                    "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                                   }
                                 },
-                                "required": [
-                                  "name"
-                                ],
-                                "description": "Holding bot identity. Present on internal-pool marketplace items."
+                                "description": "Holding account. On internal-pool items, and on external items whose source names it (`steamId` only)."
                               }
                             },
                             "required": [
@@ -2721,11 +2723,12 @@
                             },
                             "steamId": {
                               "type": "string"
+                            },
+                            "tradeUrl": {
+                              "type": "string",
+                              "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                             }
-                          },
-                          "required": [
-                            "name"
-                          ]
+                          }
                         },
                         "error": {
                           "type": "string",
@@ -2755,10 +2758,15 @@
                           "format": "date-time",
                           "description": "When the trade first became active (the trade offer went live at the user). Absent until then."
                         },
+                        "deliveredAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "When the items reached the recipient: the trade's first move into hold or completed. Absent until then."
+                        },
                         "autoCancelAt": {
                           "type": "string",
                           "format": "date-time",
-                          "description": "When items the seller has not yet sent will be canceled automatically. Items already offered to the user or in Steam hold are never auto-canceled. Absent when auto-cancel is disabled or for Rust withdrawals."
+                          "description": "When items the seller has not yet sent will be canceled automatically. Items already offered to the user or in Steam hold are never auto-canceled. Absent when auto-cancel is disabled, and on Rust, internal and P2P withdrawals, which are never auto-canceled."
                         },
                         "createdAt": {
                           "type": "string",
@@ -2904,7 +2912,7 @@
                                         "PURCHASE_FAILED",
                                         "SELLER_FAILED"
                                       ],
-                                      "description": "Failure code for a failed withdraw item (withdrawals only)"
+                                      "description": "Withdrawals only. Why a failed, declined or canceled item did not deliver. OFFER_NOT_ACCEPTED means the offer reached the user and they declined it (declined) or let it expire (canceled). SELLER_FAILED on a canceled item means the seller did not send the offer in time or withdrew it."
                                     },
                                     "quickBuyable": {
                                       "type": "boolean",
@@ -3082,12 +3090,13 @@
                                         },
                                         "steamId": {
                                           "type": "string"
+                                        },
+                                        "tradeUrl": {
+                                          "type": "string",
+                                          "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                                         }
                                       },
-                                      "required": [
-                                        "name"
-                                      ],
-                                      "description": "Holding bot identity. Present on internal-pool marketplace items."
+                                      "description": "Holding account. On internal-pool items, and on external items whose source names it (`steamId` only)."
                                     }
                                   },
                                   "required": [
@@ -3154,11 +3163,12 @@
                                   },
                                   "steamId": {
                                     "type": "string"
+                                  },
+                                  "tradeUrl": {
+                                    "type": "string",
+                                    "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                                   }
-                                },
-                                "required": [
-                                  "name"
-                                ]
+                                }
                               },
                               "error": {
                                 "type": "string",
@@ -3188,10 +3198,15 @@
                                 "format": "date-time",
                                 "description": "When the trade first became active (the trade offer went live at the user). Absent until then."
                               },
+                              "deliveredAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "description": "When the items reached the recipient: the trade's first move into hold or completed. Absent until then."
+                              },
                               "autoCancelAt": {
                                 "type": "string",
                                 "format": "date-time",
-                                "description": "When items the seller has not yet sent will be canceled automatically. Items already offered to the user or in Steam hold are never auto-canceled. Absent when auto-cancel is disabled or for Rust withdrawals."
+                                "description": "When items the seller has not yet sent will be canceled automatically. Items already offered to the user or in Steam hold are never auto-canceled. Absent when auto-cancel is disabled, and on Rust, internal and P2P withdrawals, which are never auto-canceled."
                               },
                               "createdAt": {
                                 "type": "string",
@@ -3918,7 +3933,7 @@
                                   "PURCHASE_FAILED",
                                   "SELLER_FAILED"
                                 ],
-                                "description": "Failure code for a failed withdraw item (withdrawals only)"
+                                "description": "Withdrawals only. Why a failed, declined or canceled item did not deliver. OFFER_NOT_ACCEPTED means the offer reached the user and they declined it (declined) or let it expire (canceled). SELLER_FAILED on a canceled item means the seller did not send the offer in time or withdrew it."
                               },
                               "quickBuyable": {
                                 "type": "boolean",
@@ -4096,12 +4111,13 @@
                                   },
                                   "steamId": {
                                     "type": "string"
+                                  },
+                                  "tradeUrl": {
+                                    "type": "string",
+                                    "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                                   }
                                 },
-                                "required": [
-                                  "name"
-                                ],
-                                "description": "Holding bot identity. Present on internal-pool marketplace items."
+                                "description": "Holding account. On internal-pool items, and on external items whose source names it (`steamId` only)."
                               }
                             },
                             "required": [
@@ -4168,11 +4184,12 @@
                             },
                             "steamId": {
                               "type": "string"
+                            },
+                            "tradeUrl": {
+                              "type": "string",
+                              "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                             }
-                          },
-                          "required": [
-                            "name"
-                          ]
+                          }
                         },
                         "error": {
                           "type": "string",
@@ -4202,10 +4219,15 @@
                           "format": "date-time",
                           "description": "When the trade first became active (the trade offer went live at the user). Absent until then."
                         },
+                        "deliveredAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "When the items reached the recipient: the trade's first move into hold or completed. Absent until then."
+                        },
                         "autoCancelAt": {
                           "type": "string",
                           "format": "date-time",
-                          "description": "When items the seller has not yet sent will be canceled automatically. Items already offered to the user or in Steam hold are never auto-canceled. Absent when auto-cancel is disabled or for Rust withdrawals."
+                          "description": "When items the seller has not yet sent will be canceled automatically. Items already offered to the user or in Steam hold are never auto-canceled. Absent when auto-cancel is disabled, and on Rust, internal and P2P withdrawals, which are never auto-canceled."
                         },
                         "createdAt": {
                           "type": "string",
@@ -4859,7 +4881,7 @@
                                   "PURCHASE_FAILED",
                                   "SELLER_FAILED"
                                 ],
-                                "description": "Failure code for a failed withdraw item (withdrawals only)"
+                                "description": "Withdrawals only. Why a failed, declined or canceled item did not deliver. OFFER_NOT_ACCEPTED means the offer reached the user and they declined it (declined) or let it expire (canceled). SELLER_FAILED on a canceled item means the seller did not send the offer in time or withdrew it."
                               },
                               "quickBuyable": {
                                 "type": "boolean",
@@ -5037,12 +5059,13 @@
                                   },
                                   "steamId": {
                                     "type": "string"
+                                  },
+                                  "tradeUrl": {
+                                    "type": "string",
+                                    "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                                   }
                                 },
-                                "required": [
-                                  "name"
-                                ],
-                                "description": "Holding bot identity. Present on internal-pool marketplace items."
+                                "description": "Holding account. On internal-pool items, and on external items whose source names it (`steamId` only)."
                               }
                             },
                             "required": [
@@ -5109,11 +5132,12 @@
                             },
                             "steamId": {
                               "type": "string"
+                            },
+                            "tradeUrl": {
+                              "type": "string",
+                              "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                             }
-                          },
-                          "required": [
-                            "name"
-                          ]
+                          }
                         },
                         "error": {
                           "type": "string",
@@ -5143,10 +5167,15 @@
                           "format": "date-time",
                           "description": "When the trade first became active (the trade offer went live at the user). Absent until then."
                         },
+                        "deliveredAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "When the items reached the recipient: the trade's first move into hold or completed. Absent until then."
+                        },
                         "autoCancelAt": {
                           "type": "string",
                           "format": "date-time",
-                          "description": "When items the seller has not yet sent will be canceled automatically. Items already offered to the user or in Steam hold are never auto-canceled. Absent when auto-cancel is disabled or for Rust withdrawals."
+                          "description": "When items the seller has not yet sent will be canceled automatically. Items already offered to the user or in Steam hold are never auto-canceled. Absent when auto-cancel is disabled, and on Rust, internal and P2P withdrawals, which are never auto-canceled."
                         },
                         "createdAt": {
                           "type": "string",
@@ -6686,7 +6715,7 @@
                                   "PURCHASE_FAILED",
                                   "SELLER_FAILED"
                                 ],
-                                "description": "Failure code for a failed withdraw item (withdrawals only)"
+                                "description": "Withdrawals only. Why a failed, declined or canceled item did not deliver. OFFER_NOT_ACCEPTED means the offer reached the user and they declined it (declined) or let it expire (canceled). SELLER_FAILED on a canceled item means the seller did not send the offer in time or withdrew it."
                               },
                               "quickBuyable": {
                                 "type": "boolean",
@@ -6864,12 +6893,13 @@
                                   },
                                   "steamId": {
                                     "type": "string"
+                                  },
+                                  "tradeUrl": {
+                                    "type": "string",
+                                    "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                                   }
                                 },
-                                "required": [
-                                  "name"
-                                ],
-                                "description": "Holding bot identity. Present on internal-pool marketplace items."
+                                "description": "Holding account. On internal-pool items, and on external items whose source names it (`steamId` only)."
                               }
                             },
                             "required": [
@@ -7398,7 +7428,7 @@
                               "PURCHASE_FAILED",
                               "SELLER_FAILED"
                             ],
-                            "description": "Failure code for a failed withdraw item (withdrawals only)"
+                            "description": "Withdrawals only. Why a failed, declined or canceled item did not deliver. OFFER_NOT_ACCEPTED means the offer reached the user and they declined it (declined) or let it expire (canceled). SELLER_FAILED on a canceled item means the seller did not send the offer in time or withdrew it."
                           },
                           "quickBuyable": {
                             "type": "boolean",
@@ -7576,12 +7606,13 @@
                               },
                               "steamId": {
                                 "type": "string"
+                              },
+                              "tradeUrl": {
+                                "type": "string",
+                                "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                               }
                             },
-                            "required": [
-                              "name"
-                            ],
-                            "description": "Holding bot identity. Present on internal-pool marketplace items."
+                            "description": "Holding account. On internal-pool items, and on external items whose source names it (`steamId` only)."
                           }
                         },
                         "required": [
@@ -8170,7 +8201,7 @@
                                         "PURCHASE_FAILED",
                                         "SELLER_FAILED"
                                       ],
-                                      "description": "Failure code for a failed withdraw item (withdrawals only)"
+                                      "description": "Withdrawals only. Why a failed, declined or canceled item did not deliver. OFFER_NOT_ACCEPTED means the offer reached the user and they declined it (declined) or let it expire (canceled). SELLER_FAILED on a canceled item means the seller did not send the offer in time or withdrew it."
                                     },
                                     "quickBuyable": {
                                       "type": "boolean",
@@ -8348,12 +8379,13 @@
                                         },
                                         "steamId": {
                                           "type": "string"
+                                        },
+                                        "tradeUrl": {
+                                          "type": "string",
+                                          "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                                         }
                                       },
-                                      "required": [
-                                        "name"
-                                      ],
-                                      "description": "Holding bot identity. Present on internal-pool marketplace items."
+                                      "description": "Holding account. On internal-pool items, and on external items whose source names it (`steamId` only)."
                                     }
                                   },
                                   "required": [
@@ -8420,11 +8452,12 @@
                                   },
                                   "steamId": {
                                     "type": "string"
+                                  },
+                                  "tradeUrl": {
+                                    "type": "string",
+                                    "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                                   }
-                                },
-                                "required": [
-                                  "name"
-                                ]
+                                }
                               },
                               "error": {
                                 "type": "string",
@@ -8454,10 +8487,15 @@
                                 "format": "date-time",
                                 "description": "When the trade first became active (the trade offer went live at the user). Absent until then."
                               },
+                              "deliveredAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "description": "When the items reached the recipient: the trade's first move into hold or completed. Absent until then."
+                              },
                               "autoCancelAt": {
                                 "type": "string",
                                 "format": "date-time",
-                                "description": "When items the seller has not yet sent will be canceled automatically. Items already offered to the user or in Steam hold are never auto-canceled. Absent when auto-cancel is disabled or for Rust withdrawals."
+                                "description": "When items the seller has not yet sent will be canceled automatically. Items already offered to the user or in Steam hold are never auto-canceled. Absent when auto-cancel is disabled, and on Rust, internal and P2P withdrawals, which are never auto-canceled."
                               },
                               "createdAt": {
                                 "type": "string",
@@ -8973,7 +9011,7 @@
                                       "PURCHASE_FAILED",
                                       "SELLER_FAILED"
                                     ],
-                                    "description": "Failure code for a failed withdraw item (withdrawals only)"
+                                    "description": "Withdrawals only. Why a failed, declined or canceled item did not deliver. OFFER_NOT_ACCEPTED means the offer reached the user and they declined it (declined) or let it expire (canceled). SELLER_FAILED on a canceled item means the seller did not send the offer in time or withdrew it."
                                   },
                                   "quickBuyable": {
                                     "type": "boolean",
@@ -9151,12 +9189,13 @@
                                       },
                                       "steamId": {
                                         "type": "string"
+                                      },
+                                      "tradeUrl": {
+                                        "type": "string",
+                                        "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                                       }
                                     },
-                                    "required": [
-                                      "name"
-                                    ],
-                                    "description": "Holding bot identity. Present on internal-pool marketplace items."
+                                    "description": "Holding account. On internal-pool items, and on external items whose source names it (`steamId` only)."
                                   }
                                 },
                                 "required": [
@@ -9223,11 +9262,12 @@
                                 },
                                 "steamId": {
                                   "type": "string"
+                                },
+                                "tradeUrl": {
+                                  "type": "string",
+                                  "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                                 }
-                              },
-                              "required": [
-                                "name"
-                              ]
+                              }
                             },
                             "error": {
                               "type": "string",
@@ -9257,10 +9297,15 @@
                               "format": "date-time",
                               "description": "When the trade first became active (the trade offer went live at the user). Absent until then."
                             },
+                            "deliveredAt": {
+                              "type": "string",
+                              "format": "date-time",
+                              "description": "When the items reached the recipient: the trade's first move into hold or completed. Absent until then."
+                            },
                             "autoCancelAt": {
                               "type": "string",
                               "format": "date-time",
-                              "description": "When items the seller has not yet sent will be canceled automatically. Items already offered to the user or in Steam hold are never auto-canceled. Absent when auto-cancel is disabled or for Rust withdrawals."
+                              "description": "When items the seller has not yet sent will be canceled automatically. Items already offered to the user or in Steam hold are never auto-canceled. Absent when auto-cancel is disabled, and on Rust, internal and P2P withdrawals, which are never auto-canceled."
                             },
                             "createdAt": {
                               "type": "string",
@@ -9423,7 +9468,7 @@
                                         "PURCHASE_FAILED",
                                         "SELLER_FAILED"
                                       ],
-                                      "description": "Failure code for a failed withdraw item (withdrawals only)"
+                                      "description": "Withdrawals only. Why a failed, declined or canceled item did not deliver. OFFER_NOT_ACCEPTED means the offer reached the user and they declined it (declined) or let it expire (canceled). SELLER_FAILED on a canceled item means the seller did not send the offer in time or withdrew it."
                                     },
                                     "quickBuyable": {
                                       "type": "boolean",
@@ -9601,12 +9646,13 @@
                                         },
                                         "steamId": {
                                           "type": "string"
+                                        },
+                                        "tradeUrl": {
+                                          "type": "string",
+                                          "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                                         }
                                       },
-                                      "required": [
-                                        "name"
-                                      ],
-                                      "description": "Holding bot identity. Present on internal-pool marketplace items."
+                                      "description": "Holding account. On internal-pool items, and on external items whose source names it (`steamId` only)."
                                     }
                                   },
                                   "required": [
@@ -9673,11 +9719,12 @@
                                   },
                                   "steamId": {
                                     "type": "string"
+                                  },
+                                  "tradeUrl": {
+                                    "type": "string",
+                                    "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                                   }
-                                },
-                                "required": [
-                                  "name"
-                                ]
+                                }
                               },
                               "error": {
                                 "type": "string",
@@ -9707,10 +9754,15 @@
                                 "format": "date-time",
                                 "description": "When the trade first became active (the trade offer went live at the user). Absent until then."
                               },
+                              "deliveredAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "description": "When the items reached the recipient: the trade's first move into hold or completed. Absent until then."
+                              },
                               "autoCancelAt": {
                                 "type": "string",
                                 "format": "date-time",
-                                "description": "When items the seller has not yet sent will be canceled automatically. Items already offered to the user or in Steam hold are never auto-canceled. Absent when auto-cancel is disabled or for Rust withdrawals."
+                                "description": "When items the seller has not yet sent will be canceled automatically. Items already offered to the user or in Steam hold are never auto-canceled. Absent when auto-cancel is disabled, and on Rust, internal and P2P withdrawals, which are never auto-canceled."
                               },
                               "createdAt": {
                                 "type": "string",
@@ -10166,6 +10218,29 @@
                                 "stream"
                               ],
                               "description": "Third-party marketplace listings."
+                            },
+                            "deposit": {
+                              "type": "object",
+                              "properties": {
+                                "rows": {
+                                  "type": "string",
+                                  "description": "Hash: item key (`itemId`, or `itemId:Phase_2` for a Doppler phase) → `{ name, phase, deposit, accepted, reason, overstockLimit }`. A Doppler's bare `itemId` is the price when its phase is unknown."
+                                },
+                                "stream": {
+                                  "type": "string",
+                                  "description": "Stream: `type` (item.add, price.update, item.remove), `key`, `row` (absent on item.remove) and `version`."
+                                },
+                                "meta": {
+                                  "type": "string",
+                                  "description": "Hash: `ready`, `version`, `epoch`, `passAt`, `builtAt`, `builtAtMs`, `rows`. A new `epoch` means read the hash again."
+                                }
+                              },
+                              "required": [
+                                "rows",
+                                "stream",
+                                "meta"
+                              ],
+                              "description": "CS2 deposit prices for your account, the same as /secure/prices deposits. Present only when /secure/prices shows you deposit prices."
                             }
                           },
                           "required": [
@@ -10704,7 +10779,7 @@
                                   "PURCHASE_FAILED",
                                   "SELLER_FAILED"
                                 ],
-                                "description": "Failure code for a failed withdraw item (withdrawals only)"
+                                "description": "Withdrawals only. Why a failed, declined or canceled item did not deliver. OFFER_NOT_ACCEPTED means the offer reached the user and they declined it (declined) or let it expire (canceled). SELLER_FAILED on a canceled item means the seller did not send the offer in time or withdrew it."
                               },
                               "quickBuyable": {
                                 "type": "boolean",
@@ -10882,12 +10957,13 @@
                                   },
                                   "steamId": {
                                     "type": "string"
+                                  },
+                                  "tradeUrl": {
+                                    "type": "string",
+                                    "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                                   }
                                 },
-                                "required": [
-                                  "name"
-                                ],
-                                "description": "Holding bot identity. Present on internal-pool marketplace items."
+                                "description": "Holding account. On internal-pool items, and on external items whose source names it (`steamId` only)."
                               }
                             },
                             "required": [
@@ -11495,7 +11571,7 @@
                                         "PURCHASE_FAILED",
                                         "SELLER_FAILED"
                                       ],
-                                      "description": "Failure code for a failed withdraw item (withdrawals only)"
+                                      "description": "Withdrawals only. Why a failed, declined or canceled item did not deliver. OFFER_NOT_ACCEPTED means the offer reached the user and they declined it (declined) or let it expire (canceled). SELLER_FAILED on a canceled item means the seller did not send the offer in time or withdrew it."
                                     },
                                     "quickBuyable": {
                                       "type": "boolean",
@@ -11673,12 +11749,13 @@
                                         },
                                         "steamId": {
                                           "type": "string"
+                                        },
+                                        "tradeUrl": {
+                                          "type": "string",
+                                          "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                                         }
                                       },
-                                      "required": [
-                                        "name"
-                                      ],
-                                      "description": "Holding bot identity. Present on internal-pool marketplace items."
+                                      "description": "Holding account. On internal-pool items, and on external items whose source names it (`steamId` only)."
                                     }
                                   },
                                   "required": [
@@ -11745,11 +11822,12 @@
                                   },
                                   "steamId": {
                                     "type": "string"
+                                  },
+                                  "tradeUrl": {
+                                    "type": "string",
+                                    "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                                   }
-                                },
-                                "required": [
-                                  "name"
-                                ]
+                                }
                               },
                               "error": {
                                 "type": "string",
@@ -11779,10 +11857,15 @@
                                 "format": "date-time",
                                 "description": "When the trade first became active (the trade offer went live at the user). Absent until then."
                               },
+                              "deliveredAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "description": "When the items reached the recipient: the trade's first move into hold or completed. Absent until then."
+                              },
                               "autoCancelAt": {
                                 "type": "string",
                                 "format": "date-time",
-                                "description": "When items the seller has not yet sent will be canceled automatically. Items already offered to the user or in Steam hold are never auto-canceled. Absent when auto-cancel is disabled or for Rust withdrawals."
+                                "description": "When items the seller has not yet sent will be canceled automatically. Items already offered to the user or in Steam hold are never auto-canceled. Absent when auto-cancel is disabled, and on Rust, internal and P2P withdrawals, which are never auto-canceled."
                               },
                               "createdAt": {
                                 "type": "string",
@@ -12645,6 +12728,8 @@
           {
             "schema": {
               "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
               "default": 50
             },
             "required": false,
@@ -12769,7 +12854,7 @@
                                   "PURCHASE_FAILED",
                                   "SELLER_FAILED"
                                 ],
-                                "description": "Failure code for a failed withdraw item (withdrawals only)"
+                                "description": "Withdrawals only. Why a failed, declined or canceled item did not deliver. OFFER_NOT_ACCEPTED means the offer reached the user and they declined it (declined) or let it expire (canceled). SELLER_FAILED on a canceled item means the seller did not send the offer in time or withdrew it."
                               },
                               "quickBuyable": {
                                 "type": "boolean",
@@ -12947,12 +13032,13 @@
                                   },
                                   "steamId": {
                                     "type": "string"
+                                  },
+                                  "tradeUrl": {
+                                    "type": "string",
+                                    "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                                   }
                                 },
-                                "required": [
-                                  "name"
-                                ],
-                                "description": "Holding bot identity. Present on internal-pool marketplace items."
+                                "description": "Holding account. On internal-pool items, and on external items whose source names it (`steamId` only)."
                               }
                             },
                             "required": [
@@ -13481,7 +13567,7 @@
                               "PURCHASE_FAILED",
                               "SELLER_FAILED"
                             ],
-                            "description": "Failure code for a failed withdraw item (withdrawals only)"
+                            "description": "Withdrawals only. Why a failed, declined or canceled item did not deliver. OFFER_NOT_ACCEPTED means the offer reached the user and they declined it (declined) or let it expire (canceled). SELLER_FAILED on a canceled item means the seller did not send the offer in time or withdrew it."
                           },
                           "quickBuyable": {
                             "type": "boolean",
@@ -13659,12 +13745,13 @@
                               },
                               "steamId": {
                                 "type": "string"
+                              },
+                              "tradeUrl": {
+                                "type": "string",
+                                "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                               }
                             },
-                            "required": [
-                              "name"
-                            ],
-                            "description": "Holding bot identity. Present on internal-pool marketplace items."
+                            "description": "Holding account. On internal-pool items, and on external items whose source names it (`steamId` only)."
                           }
                         },
                         "required": [
@@ -18325,7 +18412,7 @@
                                   "PURCHASE_FAILED",
                                   "SELLER_FAILED"
                                 ],
-                                "description": "Failure code for a failed withdraw item (withdrawals only)"
+                                "description": "Withdrawals only. Why a failed, declined or canceled item did not deliver. OFFER_NOT_ACCEPTED means the offer reached the user and they declined it (declined) or let it expire (canceled). SELLER_FAILED on a canceled item means the seller did not send the offer in time or withdrew it."
                               },
                               "quickBuyable": {
                                 "type": "boolean",
@@ -18503,12 +18590,13 @@
                                   },
                                   "steamId": {
                                     "type": "string"
+                                  },
+                                  "tradeUrl": {
+                                    "type": "string",
+                                    "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                                   }
                                 },
-                                "required": [
-                                  "name"
-                                ],
-                                "description": "Holding bot identity. Present on internal-pool marketplace items."
+                                "description": "Holding account. On internal-pool items, and on external items whose source names it (`steamId` only)."
                               }
                             },
                             "required": [
@@ -18575,11 +18663,12 @@
                             },
                             "steamId": {
                               "type": "string"
+                            },
+                            "tradeUrl": {
+                              "type": "string",
+                              "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                             }
-                          },
-                          "required": [
-                            "name"
-                          ]
+                          }
                         },
                         "error": {
                           "type": "string",
@@ -18609,10 +18698,15 @@
                           "format": "date-time",
                           "description": "When the trade first became active (the trade offer went live at the user). Absent until then."
                         },
+                        "deliveredAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "When the items reached the recipient: the trade's first move into hold or completed. Absent until then."
+                        },
                         "autoCancelAt": {
                           "type": "string",
                           "format": "date-time",
-                          "description": "When items the seller has not yet sent will be canceled automatically. Items already offered to the user or in Steam hold are never auto-canceled. Absent when auto-cancel is disabled or for Rust withdrawals."
+                          "description": "When items the seller has not yet sent will be canceled automatically. Items already offered to the user or in Steam hold are never auto-canceled. Absent when auto-cancel is disabled, and on Rust, internal and P2P withdrawals, which are never auto-canceled."
                         },
                         "createdAt": {
                           "type": "string",
@@ -18758,7 +18852,7 @@
                                         "PURCHASE_FAILED",
                                         "SELLER_FAILED"
                                       ],
-                                      "description": "Failure code for a failed withdraw item (withdrawals only)"
+                                      "description": "Withdrawals only. Why a failed, declined or canceled item did not deliver. OFFER_NOT_ACCEPTED means the offer reached the user and they declined it (declined) or let it expire (canceled). SELLER_FAILED on a canceled item means the seller did not send the offer in time or withdrew it."
                                     },
                                     "quickBuyable": {
                                       "type": "boolean",
@@ -18936,12 +19030,13 @@
                                         },
                                         "steamId": {
                                           "type": "string"
+                                        },
+                                        "tradeUrl": {
+                                          "type": "string",
+                                          "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                                         }
                                       },
-                                      "required": [
-                                        "name"
-                                      ],
-                                      "description": "Holding bot identity. Present on internal-pool marketplace items."
+                                      "description": "Holding account. On internal-pool items, and on external items whose source names it (`steamId` only)."
                                     }
                                   },
                                   "required": [
@@ -19008,11 +19103,12 @@
                                   },
                                   "steamId": {
                                     "type": "string"
+                                  },
+                                  "tradeUrl": {
+                                    "type": "string",
+                                    "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                                   }
-                                },
-                                "required": [
-                                  "name"
-                                ]
+                                }
                               },
                               "error": {
                                 "type": "string",
@@ -19042,10 +19138,15 @@
                                 "format": "date-time",
                                 "description": "When the trade first became active (the trade offer went live at the user). Absent until then."
                               },
+                              "deliveredAt": {
+                                "type": "string",
+                                "format": "date-time",
+                                "description": "When the items reached the recipient: the trade's first move into hold or completed. Absent until then."
+                              },
                               "autoCancelAt": {
                                 "type": "string",
                                 "format": "date-time",
-                                "description": "When items the seller has not yet sent will be canceled automatically. Items already offered to the user or in Steam hold are never auto-canceled. Absent when auto-cancel is disabled or for Rust withdrawals."
+                                "description": "When items the seller has not yet sent will be canceled automatically. Items already offered to the user or in Steam hold are never auto-canceled. Absent when auto-cancel is disabled, and on Rust, internal and P2P withdrawals, which are never auto-canceled."
                               },
                               "createdAt": {
                                 "type": "string",
@@ -19696,7 +19797,7 @@
                                   "PURCHASE_FAILED",
                                   "SELLER_FAILED"
                                 ],
-                                "description": "Failure code for a failed withdraw item (withdrawals only)"
+                                "description": "Withdrawals only. Why a failed, declined or canceled item did not deliver. OFFER_NOT_ACCEPTED means the offer reached the user and they declined it (declined) or let it expire (canceled). SELLER_FAILED on a canceled item means the seller did not send the offer in time or withdrew it."
                               },
                               "quickBuyable": {
                                 "type": "boolean",
@@ -19874,12 +19975,13 @@
                                   },
                                   "steamId": {
                                     "type": "string"
+                                  },
+                                  "tradeUrl": {
+                                    "type": "string",
+                                    "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                                   }
                                 },
-                                "required": [
-                                  "name"
-                                ],
-                                "description": "Holding bot identity. Present on internal-pool marketplace items."
+                                "description": "Holding account. On internal-pool items, and on external items whose source names it (`steamId` only)."
                               }
                             },
                             "required": [
@@ -19946,11 +20048,12 @@
                             },
                             "steamId": {
                               "type": "string"
+                            },
+                            "tradeUrl": {
+                              "type": "string",
+                              "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                             }
-                          },
-                          "required": [
-                            "name"
-                          ]
+                          }
                         },
                         "error": {
                           "type": "string",
@@ -19980,10 +20083,15 @@
                           "format": "date-time",
                           "description": "When the trade first became active (the trade offer went live at the user). Absent until then."
                         },
+                        "deliveredAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "When the items reached the recipient: the trade's first move into hold or completed. Absent until then."
+                        },
                         "autoCancelAt": {
                           "type": "string",
                           "format": "date-time",
-                          "description": "When items the seller has not yet sent will be canceled automatically. Items already offered to the user or in Steam hold are never auto-canceled. Absent when auto-cancel is disabled or for Rust withdrawals."
+                          "description": "When items the seller has not yet sent will be canceled automatically. Items already offered to the user or in Steam hold are never auto-canceled. Absent when auto-cancel is disabled, and on Rust, internal and P2P withdrawals, which are never auto-canceled."
                         },
                         "createdAt": {
                           "type": "string",
@@ -20561,7 +20669,7 @@
                                   "PURCHASE_FAILED",
                                   "SELLER_FAILED"
                                 ],
-                                "description": "Failure code for a failed withdraw item (withdrawals only)"
+                                "description": "Withdrawals only. Why a failed, declined or canceled item did not deliver. OFFER_NOT_ACCEPTED means the offer reached the user and they declined it (declined) or let it expire (canceled). SELLER_FAILED on a canceled item means the seller did not send the offer in time or withdrew it."
                               },
                               "quickBuyable": {
                                 "type": "boolean",
@@ -20739,12 +20847,13 @@
                                   },
                                   "steamId": {
                                     "type": "string"
+                                  },
+                                  "tradeUrl": {
+                                    "type": "string",
+                                    "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                                   }
                                 },
-                                "required": [
-                                  "name"
-                                ],
-                                "description": "Holding bot identity. Present on internal-pool marketplace items."
+                                "description": "Holding account. On internal-pool items, and on external items whose source names it (`steamId` only)."
                               }
                             },
                             "required": [
@@ -20811,11 +20920,12 @@
                             },
                             "steamId": {
                               "type": "string"
+                            },
+                            "tradeUrl": {
+                              "type": "string",
+                              "description": "Trade offer URL of the delivering account, on internal-pool listings. API-key responses only; never on `/client` routes."
                             }
-                          },
-                          "required": [
-                            "name"
-                          ]
+                          }
                         },
                         "error": {
                           "type": "string",
@@ -20845,10 +20955,15 @@
                           "format": "date-time",
                           "description": "When the trade first became active (the trade offer went live at the user). Absent until then."
                         },
+                        "deliveredAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "When the items reached the recipient: the trade's first move into hold or completed. Absent until then."
+                        },
                         "autoCancelAt": {
                           "type": "string",
                           "format": "date-time",
-                          "description": "When items the seller has not yet sent will be canceled automatically. Items already offered to the user or in Steam hold are never auto-canceled. Absent when auto-cancel is disabled or for Rust withdrawals."
+                          "description": "When items the seller has not yet sent will be canceled automatically. Items already offered to the user or in Steam hold are never auto-canceled. Absent when auto-cancel is disabled, and on Rust, internal and P2P withdrawals, which are never auto-canceled."
                         },
                         "createdAt": {
                           "type": "string",
