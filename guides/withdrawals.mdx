@@ -60,6 +60,7 @@ Authorization: CLIENT_TOKEN
 | `items[].maxPrice` | number | No | The most you will pay for this item, in USD (max \$100,000). Overrides `slippageBps`. Not used for CS2 items bought from a marketplace. |
 | `items[].externalId` | string | No | Your own reference for this single item (1–128 chars), unique within the request. Echoed back on the item and accepted in place of the item id when cancelling. |
 | `slippageBps` | number | No | Upward price tolerance in basis points for items without `maxPrice` (integer, 0-2000, default `0`). Not used for CS2 items bought from a marketplace. |
+| `allowReplacement` | boolean | No | CS2 only, default `false`. When a listing you picked is already sold, buy the cheapest other copy of the same item at or under its price instead of failing it. The replacement can have a different float, pattern, stickers and charm. |
 | `game` | string | No | `"730"` (CS2) or `"252490"` (Rust). Defaults to `"730"`. |
 | `autoCancel` | number | No | CS2 only. Minutes until undelivered items are cancelled automatically (30-720, default 30, `720` disables). See [Automatic cancellation](#automatic-cancellation). |
 | `externalId` | string | No | Your unique tracking ID (max 128 chars) |
@@ -169,7 +170,7 @@ In rare cases, a delivered withdrawal is reversed after the user accepted the St
 
 When the supplier reverts a withdrawal, your merchant wallet is refunded in full automatically once the supplier reports the refund. When `revertedBy` is `"user"`, your wallet gets back the item's refund share.
 
-CS2 listings show that share before you buy, as `offer.revertRefundPercent` (0-100). It can be 0, and a listing with no known share shows 0. If a listing you picked is gone and AssetPay replaces it with another copy, the replacement never refunds less than the listing you picked.
+CS2 listings show that share before you buy, as `offer.revertRefundPercent` (0-100). It can be 0, and a listing with no known share shows 0. If you set `allowReplacement` and AssetPay replaces a sold listing with another copy, the replacement never refunds less than the listing you picked.
 
 On the trade, each CS2 item carries `revertRefundPercent`: what the listing showed until the item fills, then the share of what was actually bought. Once an item is refunded it carries `refundAmount`, the USD that went back to your wallet. Rust trades cannot be reversed, so Rust listings and items never carry `revertRefundPercent`.
 

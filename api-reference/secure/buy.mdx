@@ -36,6 +36,7 @@ api-key: ap_...
 | `items[].maxPrice` | number | No | The most you will pay for this item, in USD (above 0, max $100,000). Overrides `slippageBps` for this item. |
 | `items[].externalId` | string | No | Your own reference for this single item (1–128 chars, unique within the request). Echoed back on the item and accepted in place of the item id by both [cancel](/api-reference/secure/cancel-buy-item) endpoints. |
 | `slippageBps` | integer | No | Upward price tolerance in basis points for every item without `maxPrice` (0–2000, default `0`; `100` = 1%). |
+| `allowReplacement` | boolean | No | CS2 only, default `false`. When a listing you picked is already sold, buy the cheapest other copy of the same item at or under its price instead of failing it. The replacement can have a different float, pattern, stickers and charm. |
 | `game` | string | No | `"730"` or `"252490"`. Defaults to `"730"`. |
 | `autoCancel` | number | No | **CS2 only.** Minutes after creation to automatically cancel any item still undelivered. Integer, 30-720. Defaults to `30`; send `720` to disable. Rejected on Rust with `VALIDATION_FAILED`. See [Automatic cancellation](/guides/withdrawals#automatic-cancellation). |
 | `externalId` | string | No | Your unique tracking ID (max 128 chars) |

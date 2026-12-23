@@ -3752,6 +3752,10 @@
                     "maximum": 2000,
                     "description": "Upward tolerance in basis points applied to every item lacking maxPrice (100 = 1%). Defaults to 0."
                   },
+                  "allowReplacement": {
+                    "type": "boolean",
+                    "description": "CS2 only. When a picked listing is already sold, buy the cheapest other copy of the same item at or under its price instead of failing it. Float, pattern, stickers and charm can differ. Defaults to false."
+                  },
                   "autoCancel": {
                     "type": "integer",
                     "minimum": 30,
@@ -4685,7 +4689,7 @@
                     "description": "Doppler phase to buy (e.g. 'Ruby'). Priced against the phase floor for the requested delivery mode."
                   },
                   "minRevertRefundPercent": {
-                    "type": "integer",
+                    "type": "number",
                     "minimum": 0,
                     "maximum": 100,
                     "description": "CS2 only. Never fill below this share refunded on a buyer reversal. A listing that names no share counts as 0."
@@ -19621,6 +19625,10 @@
                     "maximum": 2000,
                     "description": "Upward tolerance in basis points applied to every item lacking maxPrice (100 = 1%). Defaults to 0."
                   },
+                  "allowReplacement": {
+                    "type": "boolean",
+                    "description": "CS2 only. When a picked listing is already sold, buy the cheapest other copy of the same item at or under its price instead of failing it. Float, pattern, stickers and charm can differ. Defaults to false."
+                  },
                   "autoCancel": {
                     "type": "integer",
                     "minimum": 30,
@@ -20478,7 +20486,7 @@
                     "description": "Doppler phase to buy (e.g. 'Ruby'). Priced against the phase floor for the requested delivery mode."
                   },
                   "minRevertRefundPercent": {
-                    "type": "integer",
+                    "type": "number",
                     "minimum": 0,
                     "maximum": 100,
                     "description": "CS2 only. Never fill below this share refunded on a buyer reversal. A listing that names no share counts as 0."
