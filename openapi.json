@@ -476,7 +476,7 @@
     "/secure/check-tradeurl": {
       "post": {
         "summary": "Check trade URL validity",
-        "description": "Validates a Steam trade URL and checks the user's trade eligibility (bans, escrow, privacy settings). Requires API key with CORE_ACCESS scope. Results are cached for 1 hour unless forceRefresh is true.",
+        "description": "Validates a Steam trade URL and checks the user's trade eligibility (bans, escrow, privacy settings). Requires API key with CORE_ACCESS scope. Refusals are cached for 5 minutes and passing results for up to about an hour, unless forceRefresh is true; states 8 and 10 are temporary and never cached.",
         "tags": [
           "Trading"
         ],

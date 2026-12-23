@@ -73,11 +73,11 @@ api-key: YOUR_API_KEY
 | `7` | UserNotFound | No user found under this trade URL |
 | `8` | UnknownError | An unexpected error occurred |
 | `9` | UserNotTradeable | Steam reports the account as not available to trade (new device, recent password change, Steam Guard cooldown), or reports that trades with it would be held in escrow |
-| `10` | SteamUnavailable | Steam did not answer; retry later |
+| `10` | SteamUnavailable | The URL could not be checked with Steam right now. It says nothing about the URL itself; retry shortly |
 
 ## Caching
 
-Results are cached for 5 minutes. An `UnknownError` (state `8`) result is never cached. Use `forceRefresh: true` only when you need to recheck a specific URL, not on every call.
+Refusals are cached for 5 minutes. A passing result can be up to about an hour old. `UnknownError` (state `8`) and `SteamUnavailable` (state `10`) results are temporary and never cached. Use `forceRefresh: true` only when you need to recheck a specific URL, not on every call.
 
 ## Rate Limits
 
