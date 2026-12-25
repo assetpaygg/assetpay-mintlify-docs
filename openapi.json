@@ -55,12 +55,6 @@
   ],
   "components": {
     "securitySchemes": {
-      "BearerAuth": {
-        "type": "http",
-        "scheme": "bearer",
-        "bearerFormat": "JWT",
-        "description": "Merchant or admin JWT access token"
-      },
       "ApiKeyAuth": {
         "type": "apiKey",
         "in": "header",
@@ -23239,9 +23233,6 @@
         "security": [
           {
             "ApiKeyAuth": []
-          },
-          {
-            "BearerAuth": []
           }
         ],
         "responses": {
@@ -23595,9 +23586,6 @@
         "security": [
           {
             "ApiKeyAuth": []
-          },
-          {
-            "BearerAuth": []
           }
         ],
         "parameters": [
@@ -24217,9 +24205,6 @@
         "security": [
           {
             "ApiKeyAuth": []
-          },
-          {
-            "BearerAuth": []
           }
         ],
         "parameters": [

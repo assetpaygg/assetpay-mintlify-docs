@@ -67,9 +67,9 @@ Authorization: CLIENT_TOKEN
 }
 ```
 
-`amount` defaults to `1`. Rust items and items routed to a deposit provider only accept `amount: 1`; a larger amount is rejected with `EXCEEDS_MAX_AMOUNT`.
+`amount` defaults to `1`. Rust items and some CS2 items only accept `amount: 1`; a larger amount is rejected with `EXCEEDS_MAX_AMOUNT`.
 
-A basket can be split into several trades internally (for example when some items are routed to a deposit provider). Each trade gets its own Steam offer and callbacks; the response is the largest trade, with the others in `relatedTrades[]`, and only that primary trade carries your `externalId`. See [Split baskets](/api-reference/trading/deposit#split-baskets).
+A basket can be split into several trades (for example when its items go to different Steam accounts). Each trade gets its own Steam offer and callbacks; the response is the largest trade, with the others in `relatedTrades[]`, and only that primary trade carries your `externalId`. See [Split baskets](/api-reference/trading/deposit#split-baskets).
 
 ## Request Fields
 

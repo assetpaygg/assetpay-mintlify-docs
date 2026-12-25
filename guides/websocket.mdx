@@ -8,7 +8,7 @@ AssetPay provides a Socket.IO WebSocket connection for real-time updates. Use it
 
 ## Connecting
 
-Connect using Socket.IO with your API key, a client token, or a merchant dashboard access token:
+Connect using Socket.IO with your API key or a client token:
 
 **With API key (merchant-level access):**
 ```
@@ -20,20 +20,14 @@ wss://api.assetpay.gg/socket.io/?apiKey=YOUR_API_KEY&EIO=4&transport=websocket
 wss://api.assetpay.gg/socket.io/?token=CLIENT_TOKEN&EIO=4&transport=websocket
 ```
 
-**With merchant access token (dashboard JWT):**
-```
-wss://api.assetpay.gg/socket.io/?token=ACCESS_TOKEN&EIO=4&transport=websocket
-```
-
 What a connection receives depends on the credential:
 
 | Credential | `trade` | `deposit` | `market` |
 |---|---|---|---|
 | API key | Every trade on your account | Yes | With the `CORE_ACCESS` scope |
-| Merchant access token | Every trade on your account | Yes | No |
 | Client token | Only that user's own deposits and withdrawals, the same trades `GET /client/trades` returns | No | No |
 
-A client token is safe to hand to an end user's browser: it never sees another user's trades, your own `/secure/sell` and `/secure/buy` trades, or your crypto fundings. API keys and access tokens see everything on your account, so keep them on your servers. Admin credentials don't join a merchant room and never receive market updates.
+A client token is safe to hand to an end user's browser: it never sees another user's trades, your own `/secure/sell` and `/secure/buy` trades, or your crypto fundings. An API key sees everything on your account, so keep it on your servers.
 
 ### Socket.IO Client Example
 
@@ -76,7 +70,7 @@ Trade events are not game-specific. You'll receive updates for all games (CS2 an
 
 ### Crypto Deposit Updates
 
-Fired when a crypto deposit on your account changes state. API key and access token connections only:
+Fired when a crypto deposit on your account changes state. API key connections only:
 
 ```typescript
 socket.on('deposit', (data) => {
@@ -150,5 +144,6 @@ Both WebSocket and callbacks deliver trade updates. They serve different purpose
 ## Connection Notes
 
 - Only the `websocket` transport is supported (no HTTP long-polling fallback)
-- The connection authenticates once on connect. If your token expires, reconnect with a fresh one.
+- Access is checked on connect and about every 30 seconds after that. The server closes an API key connection once the key is revoked or rotated, or the account is suspended, and a client token connection once the token expires or your API secret is rotated.
+- After the server closes a connection, `socket.io-client` does not reconnect by itself: `disconnect` fires with the reason `io server disconnect`. For an expired client token, connect again with a fresh one.
 - All events are scoped to your merchant account, and client token connections further to that one user.

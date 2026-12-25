@@ -114,7 +114,6 @@ The `merchantId` claim and the JWT header `userId` field both carry the merchant
 |------|-----|------|
 | 1001 | `VALIDATION_FAILED` | Invalid Steam ID or trade URL format, missing field, or unknown body key (HTTP 400, details in `error.fields`) |
 | 1005 | `RATE_LIMITED` | Rate limit exceeded (HTTP 429) |
-| 1300 | `MERCHANT_API_KEY_REQUIRED` | An admin API key was used; this route needs a merchant key (HTTP 403) |
 | 1301 | `ACCOUNT_DISABLED` | The account that owns the API key is not active |
 | 1900 | `MISSING_API_KEY` | No `api-key` header provided |
 | 1901 | `INVALID_API_KEY` | API key not found or invalid |

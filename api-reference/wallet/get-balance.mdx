@@ -56,8 +56,7 @@ The three buckets are separate. Your total wallet value is their sum.
 
 | Code | Key | When |
 |------|-----|------|
-| 1100 | `UNAUTHORIZED` | Neither an `api-key` header nor a `Bearer` `Authorization` header was sent (HTTP 401) |
-| 1300 | `MERCHANT_API_KEY_REQUIRED` | An admin API key was used; this route needs a merchant key (HTTP 403) |
+| 1100 | `UNAUTHORIZED` | No `api-key` header was sent (HTTP 401) |
 | 1301 | `ACCOUNT_DISABLED` | The account that owns the API key is not active (HTTP 403) |
 | 1901 | `INVALID_API_KEY` | The key does not exist or was revoked |
 | 1904 | `API_KEY_IP_DENIED` | The request IP is not in the key's whitelist |

@@ -35,7 +35,7 @@ Authorization: CLIENT_TOKEN
 | `items` | array | Yes | Items to deposit (min 1, max 250) |
 | `items[].itemId` | string | Yes | Item ID from inventory (5–256 chars) |
 | `items[].price` | number | Yes | Offer price in USD. Must equal the current offer price returned by `/client/inventory`, validated server-side. |
-| `items[].amount` | number | No | Quantity to deposit from a stacked inventory row (integer, default: 1, max: 10000). Rust items and items routed to a deposit provider only accept `1`; a larger amount fails with `EXCEEDS_MAX_AMOUNT`. |
+| `items[].amount` | number | No | Quantity to deposit from a stacked inventory row (integer, default: 1, max: 10000). Rust items and some CS2 items only accept `1`; a larger amount fails with `EXCEEDS_MAX_AMOUNT`. |
 | `game` | string | No | `"730"` (CS2) or `"252490"` (Rust). Defaults to `"730"`. |
 | `externalId` | string | No | Your unique tracking ID (max 128 chars). Must be unique per trade. |
 | `isInstant` | boolean | No | **CS2 only.** Request instant credit during the hold period (default `false`). Fails with `INSTANT_DEPOSITS_DISABLED` if instant deposits are off for your account. Rust deposits are never split: they are credited in full when the trade reaches `completed`, whatever this field says. |
@@ -93,7 +93,7 @@ The response is a full [Trade](/reference/types#trade) object. After creation, t
 
 ### Split baskets
 
-A basket can be split into several trades internally, for example when some items are routed to a deposit provider and the rest go through AssetPay's own bots. Each trade gets its own Steam offer and its own callbacks. The response body is the largest trade (the primary), and the others ride along in `relatedTrades[]`, each a full Trade object. Only the primary carries your `externalId`. Instant credit is decided once for the whole basket and apportioned across the trades. If some of the trades fail to dispatch, the request still succeeds with the ones that went out; it only fails when none did.
+A basket can be split into several trades, for example when its items go to different Steam accounts. Each trade gets its own Steam offer and its own callbacks. The response body is the largest trade (the primary), and the others ride along in `relatedTrades[]`, each a full Trade object. Only the primary carries your `externalId`. Instant credit is decided once for the whole basket and apportioned across the trades. If some of the trades fail to dispatch, the request still succeeds with the ones that went out; it only fails when none did.
 
 ## Rate Limits
 
